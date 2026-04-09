@@ -1,0 +1,71 @@
+{
+  "name": "quick-project-switcher",
+  "displayName": "Quick Project Switcher",
+  "description": "快速跳转到预定义的项目目录",
+  "version": "0.0.1",
+  "publisher": "Zzrty",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:quick-project-switcher.openProject",
+    "onCommand:quick-project-switcher.addCurrentWorkspace"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quick-project-switcher.openProject",
+        "title": "快速项目跳转: 打开项目"
+      },
+      {
+        "command": "quick-project-switcher.addCurrentWorkspace",
+        "title": "快速项目跳转: 将当前工作区添加为项目"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Project Switcher",
+      "properties": {
+        "quick-project-switcher.projects": {
+          "type": "array",
+          "default": [],
+          "description": "项目列表，每个项目包含名称、路径和类型（folder 或 workspace）",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "项目显示名称"
+              },
+              "path": {
+                "type": "string",
+                "description": "项目路径（文件夹绝对路径 或 .code-workspace 文件绝对路径）"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["folder", "workspace"],
+                "default": "folder",
+                "description": "项目类型：folder（文件夹）或 workspace（工作区文件）"
+              }
+            },
+            "required": ["name", "path"]
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@types/mocha": "^10.0.0",
+    "typescript": "^4.9.4"
+  }
+}

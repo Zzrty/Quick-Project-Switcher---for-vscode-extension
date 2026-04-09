@@ -1,0 +1,13 @@
+// Place your settings in this file to overwrite default and user settings.
+"quick-project-switcher.projects" : [
+	{
+		"name": "我的前端项目",
+		"path": "/Users/me/projects/frontend",
+		"type": "folder"
+	},
+	{
+		"name": "多根工作区",
+		"path": "/Users/me/workspaces/multi-root.code-workspace",
+		"type": "workspace"
+	}
+]
